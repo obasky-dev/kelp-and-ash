@@ -31,7 +31,7 @@ picked up automatically for unknown paths.
 - **Accessibility:** WCAG 2.2 AA target; 12 px type floor, 44 px targets, visible
   focus, `prefers-reduced-motion` and no-JS branches, 320 px reflow checked.
 - **Performance:** ~2 kB of JavaScript (`assets/web.js`), no web fonts, four AVIF
-  photographs totalling 43 kB. No third-party requests.
+  photographs totalling 12 kB. No third-party requests.
 - **Styles:** `assets/web.css` is the design system (tokens, components, palettes);
   `assets/site.css` is the page-specific layer and contains no colours or type
   sizes of its own.
@@ -39,6 +39,8 @@ picked up automatically for unknown paths.
 ## Please note
 
 - The photographs are **AI-generated placeholder art**, not the real product.
+  They are stored small (340–620 px) to keep the repository light; replace them
+  with your own photography at full size before launch.
 - The order and wholesale forms have **no endpoint**: they validate in the browser
   and go nowhere. Point them at a form service before real use.
 - Everything here is fictional: the business, the prices, the stockists, the
