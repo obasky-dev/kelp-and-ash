@@ -392,3 +392,171 @@ figure { margin: 0; }
   border-radius: 3px;
   border: 1px solid var(--rule-strong);
 }
+
+/* ---------------------------------------------------------------- the hook */
+
+/* The first screen: a jar with the smoke still coming off it, one question with
+ * three answers, and one number. Budget: 55 words. */
+.hero { padding-block: clamp(28px, 5vw, 72px) clamp(32px, 6vw, 80px); }
+.hero h1 { max-width: 19ch; }
+.hero-proof {
+  margin-top: var(--space-4);
+  font-size: var(--text-min);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.hook-picker { margin-top: var(--space-5); }
+.hook-picker + .actions { margin-top: var(--space-4); }
+.hook-picker__q {
+  font-size: var(--text-min);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-h);
+  padding: 0 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: var(--text-control);
+  text-decoration: none;
+  transition: background var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.chip:hover { background: var(--sunken); }
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+.hook-picker__out {
+  min-height: 2.2em;
+  margin-top: var(--space-3);
+  font-size: var(--step-0);
+  line-height: 1.45;
+}
+.hook-picker__out .was {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-min);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* The plate: a product shot with the batch's smoke still drifting over it. */
+.hero-media .hero-plate { aspect-ratio: 4 / 5; }
+.plate-badge {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--raised) 92%, transparent);
+  font-size: var(--text-min);
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* The signature motion: four soft plumes rising off the salt. Decorative,
+ * aria-hidden, transform/opacity only, 16 s, and gone under reduced motion. */
+.smoke {
+  position: absolute;
+  inset: -12% -12% 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.smoke i {
+  position: absolute;
+  bottom: 16%;
+  width: 54%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(74, 64, 52, .34), rgba(74, 64, 52, 0));
+  filter: blur(12px);
+  opacity: 0;
+  animation: drift 16s var(--ease-inout) infinite;
+}
+.smoke i:nth-child(1) { left: 0; animation-delay: 0s; }
+.smoke i:nth-child(2) { left: 24%; width: 44%; height: 46%; animation-delay: 4s; }
+.smoke i:nth-child(3) { left: 44%; width: 50%; height: 58%; animation-delay: 8s; }
+.smoke i:nth-child(4) { left: 14%; width: 38%; height: 40%; animation-delay: 12s; }
+@keyframes drift {
+  0%   { opacity: 0; transform: translate3d(0, 16%, 0) scale(.86); }
+  18%  { opacity: .85; }
+  62%  { opacity: .5; }
+  100% { opacity: 0; transform: translate3d(5%, -66%, 0) scale(1.28); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smoke { display: none; }
+  .chip { transition: none; }
+}
+
+/* On a phone the product comes first and the hook line sits under it: one object,
+ * one sentence, in the first 667 px. */
+@media (max-width: 639px) {
+  /* The coordinates and the posting window are for the desktop visitor; on a phone
+   * the first 600 px belong to the product and the hook line. */
+  .masthead { display: none; }
+  .hero { padding-block: var(--space-4) var(--space-6); }
+  .hero-media { order: -1; }
+  .hero-media .hero-plate { aspect-ratio: 4 / 3; }
+  .hero-plate img { object-position: 50% 44%; }
+  .hero h1 { font-size: var(--step-3); }
+  .hero .lede { margin-top: var(--space-4); }
+  .hook-picker { margin-top: var(--space-4); }
+}
+
+/* The 18-hour scale on the story page: four points, no prose. */
+.hours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-5);
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 640px) {
+  .hours { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.hours li { display: flex; flex-direction: column; gap: 2px; }
+.hours__n {
+  font-size: var(--step-1);
+  font-weight: 620;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.hours__l { font-size: var(--text-min); color: var(--ink-2); }
+
+/* A directory's first screen: three regions you can jump to. */
+.regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+.regions .chip span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* The 404's protagonist: the number itself, at a size the message cannot use. */
+.errnum {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(72px, 16vw, 168px);
+  line-height: .8;
+  font-weight: 640;
+  letter-spacing: -.06em;
+  color: var(--rule-strong);
+  font-variant-numeric: tabular-nums;
+}
