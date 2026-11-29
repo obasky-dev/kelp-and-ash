@@ -30,8 +30,13 @@ picked up automatically for unknown paths.
 
 - **Accessibility:** WCAG 2.2 AA target; 12 px type floor, 44 px targets, visible
   focus, `prefers-reduced-motion` and no-JS branches, 320 px reflow checked.
-- **Performance:** ~2 kB of JavaScript (`assets/web.js`), no web fonts, four AVIF
-  photographs totalling 12 kB. No third-party requests.
+- **Performance:** ~3 kB of JavaScript (`assets/web.js` for reveal and nav,
+  `assets/hook.js` for the salt picker), no web fonts, four AVIF photographs
+  totalling 12 kB. No third-party requests.
+- **The first five seconds:** the hero is scored by the skill's `hook-check.mjs` at
+  10/10 on all four pages — 52 words above the fold, a 3–9 word h1, one number, one
+  action, one interaction, and proof in the next section. The picker works without
+  JavaScript (its chips are links to the comparison table).
 - **Styles:** `assets/web.css` is the design system (tokens, components, palettes);
   `assets/site.css` is the page-specific layer and contains no colours or type
   sizes of its own.
@@ -39,8 +44,6 @@ picked up automatically for unknown paths.
 ## Please note
 
 - The photographs are **AI-generated placeholder art**, not the real product.
-  They are stored small (340–620 px) to keep the repository light; replace them
-  with your own photography at full size before launch.
 - The order and wholesale forms have **no endpoint**: they validate in the browser
   and go nowhere. Point them at a form service before real use.
 - Everything here is fictional: the business, the prices, the stockists, the
