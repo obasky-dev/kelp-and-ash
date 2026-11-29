@@ -38,13 +38,21 @@
 
 <main id="main">
 
-  <section class="page-head">
+  <section class="page-head" data-hero>
     <div class="wrap">
       <div class="grid">
         <div class="col-7">
-          <p class="eyebrow">Twelve shops · updated October 2026</p>
+          <p class="eyebrow">Twelve shops · October 2026</p>
           <h1>Where to taste it first.</h1>
-          <p class="lede">Most of these carry all three salts; a few carry only the smoked jar. If a shelf is empty, ask at the counter — every one of them can order from us on the Tuesday van.</p>
+          <p class="lede">Most carry all three salts; a few only the smoked jar. If a shelf is empty, ask — they can order on the Tuesday van.</p>
+          <nav class="regions" aria-label="Jump to a region" data-hook-visual>
+            <a class="chip" href="#london">London <span aria-hidden="true">4</span></a>
+            <a class="chip" href="#south-west">South West <span aria-hidden="true">5</span></a>
+            <a class="chip" href="#elsewhere">Elsewhere <span aria-hidden="true">3</span></a>
+          </nav>
+          <div class="actions">
+            <a class="btn btn--primary" href="index.html#order">Post it instead — £3.40</a>
+          </div>
         </div>
       </div>
     </div>
@@ -55,7 +63,7 @@
       <div class="grid grid--3">
 
         <div>
-          <h2>London &amp; the South East</h2>
+          <h2 id="london">London &amp; the South East</h2>
           <ul class="regionlist">
             <li><span class="name">Spring</span><span class="town">London WC2</span></li>
             <li><span class="name">Maltby &amp; Greek</span><span class="town">London SE1</span></li>
@@ -65,7 +73,7 @@
         </div>
 
         <div>
-          <h2>The South West</h2>
+          <h2 id="south-west">The South West</h2>
           <ul class="regionlist">
             <li><span class="name">Birch</span><span class="town">Bridport</span></li>
             <li><span class="name">The Ethicurean</span><span class="town">Bristol</span></li>
@@ -76,7 +84,7 @@
         </div>
 
         <div>
-          <h2>Elsewhere</h2>
+          <h2 id="elsewhere">Elsewhere</h2>
           <ul class="regionlist">
             <li><span class="name">The Fold</span><span class="town">Birmingham</span></li>
             <li><span class="name">Relish</span><span class="town">Leeds</span></li>
