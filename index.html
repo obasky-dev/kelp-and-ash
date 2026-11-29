@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/web.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/web.js" defer></script>
+<script src="assets/hook.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the salt</a>
@@ -40,27 +41,39 @@
 
 <main id="main">
 
-  <section class="hero">
+  <section class="hero" data-hero data-signature="smoke">
     <div class="wrap grid">
       <div class="col-7">
-        <p class="eyebrow">Batch 214 · raked 20 October</p>
-        <h1>Sea salt, smoked over oak for eighteen hours.</h1>
-        <p class="lede">Drawn from the Fleet, dried at forty degrees, then cold-smoked over Dorset oak. Three ingredients, one jar. Two of us make it, in a net loft above the beach at Osmington Mills.</p>
-        <p class="price">
-          <span class="price__num">£12</span>
-          <span class="price__note">120 g Shore Salt, VAT included · postage £3.40</span>
-        </p>
-        <div class="actions">
-          <a class="btn btn--primary btn--lg" href="#order">Buy a jar — £12</a>
-          <a class="btn btn--ghost btn--lg" href="story.html">How it is made</a>
+        <p class="eyebrow">Batch 214 · 20 October</p>
+        <h1>Salt that tastes like a fire went out.</h1>
+        <p class="lede">Cold-smoked over Dorset oak for eighteen hours. Three salts, £12–£16, posted from Weymouth twice a week.</p>
+
+        <div class="hook-picker" data-hook>
+          <p class="hook-picker__q" id="picker-q">What are you cooking?</p>
+          <div class="chips" role="group" aria-labelledby="picker-q">
+            <a class="chip" href="#salts" data-name="Shore Salt" data-price="12"
+               data-line="Shore Salt, £12" data-note="Greens, bread, pasta water. The one to cook with.">Greens</a>
+            <a class="chip" href="#salts" data-name="Smoked Salt" data-price="14"
+               data-line="Smoked Salt, £14" data-note="Roast chicken, butter, tomatoes. The one to finish with.">Roast chicken</a>
+            <a class="chip" href="#salts" data-name="Kelp Shaker" data-price="16"
+               data-line="Kelp Shaker, £16" data-note="Eggs, chips, anything from the sea. Use less than you think.">Chips</a>
+          </div>
+          <p class="hook-picker__out" role="status" data-picker-out></p>
         </div>
+
+        <div class="actions">
+          <a class="btn btn--primary btn--lg" href="#order" data-cta>Buy a jar — £12</a>
+          <a class="btn btn--ghost btn--lg" href="story.html">The method</a>
+        </div>
+        <p class="hero-proof">4,180 jars · 4.8 from 216 reviews</p>
       </div>
       <figure class="col-5 hero-media">
-        <div class="media media--tall reveal">
+        <div class="media hero-plate">
           <img src="img/jar.avif" width="760" height="1023" fetchpriority="high"
                alt="A 120 g glass jar of pale, flaky salt with a plain kraft paper label, standing on a weathered oak plank against a plaster wall.">
+          <span class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="plate-badge">18 hours in oak</span>
         </div>
-        <figcaption class="figcap">The 120 g jar. Refillable glass, label printed in Bridport, paper-lined lid.</figcaption>
       </figure>
     </div>
   </section>
